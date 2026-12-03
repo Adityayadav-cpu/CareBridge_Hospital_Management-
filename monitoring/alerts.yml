@@ -1,0 +1,8 @@
+groups:
+  - name: carebridge-hms
+    rules:
+      - alert: HospitalAppDown
+        expr: up{job="carebridge-hms"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Hospital app metrics endpoint unavailable"}

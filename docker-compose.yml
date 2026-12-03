@@ -1,0 +1,64 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports: ["5000:5000"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports: ["9090:9090"]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    depends_on: [app]
+  grafana:
+    image: grafana/grafana:11.2.2
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    volumes: ["./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro"]
+    depends_on: [prometheus]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.1
+    profiles: ["logging"]
+    environment: ["discovery.type=single-node", "xpack.security.enabled=false", "ES_JAVA_OPTS=-Xms512m -Xmx512m"]
+    ports: ["9200:9200"]
+    volumes: [es_data:/usr/share/elasticsearch/data]
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.15.1
+    profiles: ["logging"]
+    ports: ["5044:5044"]
+    volumes: ["./elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro"]
+    depends_on: [elasticsearch]
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.1
+    profiles: ["logging"]
+    environment: ["ELASTICSEARCH_HOSTS=http://elasticsearch:9200"]
+    ports: ["5601:5601"]
+    depends_on: [elasticsearch]
+  sonarqube:
+    image: sonarqube:10.6-community
+    profiles: ["quality"]
+    ports: ["9000:9000"]
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    profiles: ["ci"]
+    ports: ["8080:8080", "50000:50000"]
+    volumes: [jenkins_home:/var/jenkins_home]
+volumes:
+  postgres_data:
+  es_data:
+  jenkins_home:

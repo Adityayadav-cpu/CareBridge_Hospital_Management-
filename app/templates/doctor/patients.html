@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>My patients</h1><p class="muted">Patients who have an appointment with you.</p>
+<section class="panel tablewrap"><table><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Visits</th><th>Latest appointment</th></tr>
+{% for patient, visits, last in rows %}<tr><td>{{ patient.patient_code }}</td><td>{{ patient.full_name }}</td><td>{{ patient.age }}</td><td>{{ patient.gender }}</td><td>{{ patient.phone }}</td><td>{{ visits }}</td><td>{{ last.strftime('%d %b %Y %H:%M') if last else '' }}</td></tr>{% else %}<tr><td colspan="7">No patients yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

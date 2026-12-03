@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: carebridge-hms
+  namespace: carebridge
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: hospital.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: carebridge-hms
+                port: {number: 80}

@@ -1,0 +1,8 @@
+filebeat.inputs:
+  - type: filestream
+    id: hospital-container-logs
+    paths: ["/var/lib/docker/containers/*/*.log"]
+    parsers:
+      - container: ~
+output.logstash:
+  hosts: ["logstash:5044"]

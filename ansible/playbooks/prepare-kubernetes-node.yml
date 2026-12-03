@@ -1,0 +1,20 @@
+---
+- name: Prepare Ubuntu node for kubeadm teaching lab
+  hosts: hospital_lab
+  become: true
+  tasks:
+    - name: Disable swap for current session
+      ansible.builtin.command: swapoff -a
+      changed_when: false
+    - name: Install node prerequisites
+      ansible.builtin.apt:
+        name: [apt-transport-https, ca-certificates, curl, gpg, containerd]
+        state: present
+        update_cache: true
+    - name: Enable containerd
+      ansible.builtin.service:
+        name: containerd
+        state: started
+        enabled: true
+  # Add official Kubernetes package repository and pinned kubelet/kubeadm/kubectl
+  # matching your lab cluster before initializing kubeadm.

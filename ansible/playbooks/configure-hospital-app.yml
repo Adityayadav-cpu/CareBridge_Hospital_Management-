@@ -1,0 +1,20 @@
+---
+- name: Configure app directory and handoff
+  hosts: hospital_lab
+  become: true
+  tasks:
+    - name: Create deployment directory
+      ansible.builtin.file:
+        path: /opt/carebridge-hms
+        state: directory
+        owner: "{{ ansible_user }}"
+        mode: "0750"
+    - name: Copy Compose definition
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../docker-compose.yml"
+        dest: /opt/carebridge-hms/docker-compose.yml
+        owner: "{{ ansible_user }}"
+        mode: "0640"
+    - name: Explain secret handoff
+      ansible.builtin.debug:
+        msg: "Provision .env securely on the host; never copy credentials from Git."

@@ -1,0 +1,20 @@
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.vscode/
+
+# Local environments and databases (never commit these)
+venv/
+.venv/
+instance/
+*.db
+*.sqlite3

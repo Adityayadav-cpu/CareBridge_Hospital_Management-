@@ -1,0 +1,3 @@
+aws_region = "ap-south-1"
+cluster_name = "ensp461-hospital"
+vpc_cidr = "10.50.0.0/16"

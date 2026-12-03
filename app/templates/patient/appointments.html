@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_macros.html" import status_badge %}{% block content %}
+<div class="pagehead"><h1>My appointments</h1><a class="button" href="{{ url_for('patient.book') }}">＋ Book appointment</a></div>
+<section class="panel tablewrap"><table><tr><th>Date</th><th>Doctor</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for a in appointments %}<tr><td>{{ a.appointment_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ a.doctor.full_name }} <small class="muted">({{ a.doctor.specialization }})</small></td><td>{{ a.reason }}</td><td>{{ status_badge(a.status) }}</td><td>{% if a.status == 'Scheduled' and a.appointment_at > now %}<form class="inline" method="post" action="{{ url_for('patient.cancel', appointment_id=a.id) }}"><button class="small danger">Cancel</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="5">No appointments yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

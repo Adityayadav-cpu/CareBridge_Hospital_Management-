@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: carebridge-hms
+  namespace: carebridge
+spec:
+  replicas: 4
+  selector:
+    matchLabels: {app: carebridge-hms}
+  template:
+    metadata:
+      labels: {app: carebridge-hms}
+    spec:
+      containers:
+        - name: web
+          image: YOUR_REGISTRY/carebridge-hms:REPLACE_TAG
+          ports: [{name: http, containerPort: 5000}]
+          envFrom:
+            - configMapRef: {name: carebridge-config}
+            - secretRef: {name: carebridge-secret}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 5000}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+  strategy:
+    canary:
+      canaryService: carebridge-canary
+      stableService: carebridge-stable
+      trafficRouting:
+        nginx:
+          stableIngress: carebridge-hms
+      steps:
+        - setWeight: 10
+        - pause: {duration: 60}
+        - analysis:
+            templates: [{templateName: hospital-success-rate}]
+        - setWeight: 30
+        - pause: {duration: 120}
+        - setWeight: 60
+        - pause: {duration: 120}
+        - setWeight: 100

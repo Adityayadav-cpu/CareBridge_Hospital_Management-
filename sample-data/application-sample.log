@@ -1,0 +1,4 @@
+2026-11-30T10:00:00Z INFO carebridge auth_success user=demo_admin
+2026-11-30T10:00:05Z INFO carebridge patient_created patient_code=DEMO-2001
+2026-11-30T10:00:10Z INFO carebridge appointment_scheduled appointment_id=1
+2026-11-30T10:00:15Z INFO carebridge readiness status=ready

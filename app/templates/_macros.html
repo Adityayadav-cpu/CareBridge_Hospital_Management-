@@ -1,0 +1,8 @@
+{% macro status_badge(status) %}<span class="badge badge-{{ status|lower }}">{{ status }}</span>{% endmacro %}
+
+{# Shows the login username of a doctor/patient, or (admins only) a small form to create one. #}
+{% macro login_cell(person, action) %}
+{% if person.user %}<span class="muted">{{ person.user.username }}</span>
+{% elif current_user.role == 'admin' %}<details class="loginform"><summary>Create login</summary><form method="post" action="{{ action }}"><input name="username" placeholder="username" required minlength="3"><input name="password" type="password" placeholder="password (10+ chars)" required minlength="10"><button class="small">Create</button></form></details>
+{% else %}<span class="muted">No login</span>{% endif %}
+{% endmacro %}

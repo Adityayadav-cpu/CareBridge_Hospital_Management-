@@ -1,0 +1,25 @@
+:root{font-family:Inter,system-ui,sans-serif;color:#20313b;background:#f2f7f6}*{box-sizing:border-box}body{margin:0}header{min-height:70px;background:#123f46;color:white;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4vw}.brand{font-size:1.25rem;font-weight:850;color:white;text-decoration:none}.brand small{display:block;font-size:.55rem;letter-spacing:.16em;color:#acd3cc}nav{display:flex;gap:16px;flex-wrap:wrap}nav a,header span{color:#d9ece9;text-decoration:none;font-size:.85rem}main{max-width:1100px;margin:40px auto;padding:0 20px}.hero,.pagehead{display:flex;justify-content:space-between;align-items:center;gap:18px}.hero h1,.pagehead h1{font-size:clamp(2rem,4vw,3rem);margin:.15em 0}.eyebrow{color:#38847d;font-size:.72rem;letter-spacing:.16em;font-weight:800}.pill{background:#ddf2e9;color:#24745d;border-radius:30px;padding:10px 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stats article,.panel{background:white;border:1px solid #e2ece9;border-radius:15px;padding:22px;box-shadow:0 8px 26px #183e4510;margin:18px 0}.stats span,.stats a{display:block;color:#71828a}.stats strong{display:block;font-size:2.5rem;color:#17525a;margin:8px 0}.stats a{color:#267f73;text-decoration:none}.quick{display:flex;gap:12px;flex-wrap:wrap}.quick a,.button,button{background:#18796f;color:white;text-decoration:none;border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}td,th{text-align:left;padding:12px;border-bottom:1px solid #e8eeee;font-size:.9rem}th{font-size:.75rem;color:#6c7e83;text-transform:uppercase}.formpanel{max-width:650px;margin:20px auto}label{display:block;font-weight:650;margin:12px 0}input,select{display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #d2dfdd;border-radius:8px;font:inherit;background:white}.two,.schedule{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.narrow{max-width:440px;margin:60px auto}.small{padding:7px 10px}.flash{padding:12px;border-radius:8px}.success{background:#e4f6ec}.error{background:#fff0ed}.muted,footer{color:#819298}footer{text-align:center;padding:32px;font-size:.82rem}@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.stats,.cards,.two,.schedule{grid-template-columns:1fr}.hero,.pagehead{align-items:flex-start;flex-direction:column}}
+
+.inline{display:inline}.danger{background:#a93e36}
+
+/* ---- role portals (home page, doctor and patient areas) ---- */
+.center{text-align:center}
+.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.portal{display:block;background:white;border:1px solid #e2ece9;border-radius:15px;padding:28px 24px;box-shadow:0 8px 26px #183e4510;text-decoration:none;color:inherit;border-top:5px solid #18796f;transition:transform .12s,box-shadow .12s}
+.portal:hover{transform:translateY(-3px);box-shadow:0 14px 30px #183e451c}
+.portal-doctor{border-top-color:#2f6fb3}.portal-patient{border-top-color:#c9822b}
+.portal-icon{font-size:2.2rem;display:block}.portal h2{margin:.4em 0 .2em}.portal p{color:#5d7078;min-height:3.2em}
+.portal-go{color:#18796f;font-weight:700}
+.stats4{grid-template-columns:repeat(4,1fr)}
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:.75rem;font-weight:700;background:#e8eeee;color:#4b5d63}
+.badge-scheduled{background:#e1eefb;color:#2a62a0}.badge-completed{background:#ddf2e9;color:#24745d}.badge-cancelled{background:#fbe5e2;color:#a93e36}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 13px;border-radius:30px;background:white;border:1px solid #d2dfdd;color:#33505a;text-decoration:none;font-size:.85rem}
+.chip.active{background:#18796f;color:white;border-color:#18796f}
+details.loginform summary{cursor:pointer;color:#267f73;font-size:.85rem}
+details.loginform form{margin-top:8px;display:grid;gap:6px;min-width:180px}
+details.loginform input{padding:7px;margin:0;font-size:.85rem}
+.loginrow{margin:.6em 0 0}
+.bignext{font-size:1.05rem;line-height:1.6}
+td form select{display:inline-block;width:auto;padding:7px;margin:0 6px 0 0}
+@media(max-width:760px){.portals,.stats4{grid-template-columns:1fr}}

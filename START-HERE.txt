@@ -1,0 +1,22 @@
+CAREBRIDGE HMS — ENSP461 CAPSTONE
+
+1. Open this folder in VS Code.
+2. Start Docker Desktop and wait until it says Running.
+3. In the VS Code terminal run: docker compose up -d
+4. Open http://localhost:5000
+5. On the home page choose Admin, Doctor or Patient, then sign in:
+   Admin: jaideep / 2026 or aditya / 2026
+   Doctor: drmehta / 2026 or drrao / 2026
+   Patient: patient1 / 2026 or patient2 / 2026
+   (run the seed-demo command below once to create the doctor and patient accounts)
+
+For a fresh setup only:
+- Copy .env.example to .env (Windows PowerShell: Copy-Item .env.example .env)
+- Run: docker compose up --build -d
+- Run: docker compose exec app flask --app wsgi seed-demo
+
+This is an academic demo using synthetic data only. Do not expose it publicly with
+sample credentials or use real patient data. Cloud resources, GitHub pushes,
+Jenkins credentials/webhooks, and Kubernetes/Argo deployments require your own
+accounts and must be executed and verified in your environment. Terraform can
+create billable AWS resources; review costs and network settings before apply.

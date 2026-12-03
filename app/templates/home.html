@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">WELCOME TO CAREBRIDGE</p><h1>Who is signing in?</h1><p>Choose how you use the hospital system.</p></div></section>
+<section class="portals">
+{% for key, p in portals.items() %}<a class="portal portal-{{ key }}" href="{{ url_for('auth.login', role=key) }}"><span class="portal-icon">{{ {'admin':'🛠️','doctor':'🩺','patient':'🧑'}[key] }}</span><h2>{{ p.label }}</h2><p>{{ p.blurb }}</p><span class="portal-go">Continue →</span></a>{% endfor %}
+</section>
+<p class="muted center">New patient? <a href="{{ url_for('auth.register') }}">Create a patient account</a></p>
+{% endblock %}
